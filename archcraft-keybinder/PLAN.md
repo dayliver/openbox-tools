@@ -113,7 +113,7 @@ archcraft-keybinder/
 개발 중 사용:
 
 ```bash
-cd ~/Projects/openbox-tools/archcraft-keybinder
+cd ~/projects/openbox-tools/archcraft-keybinder
 uv sync
 uv run keybinder            # TUI (기본)
 uv run keybinder list       # CLI
