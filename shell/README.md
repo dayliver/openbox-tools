@@ -22,6 +22,12 @@ Oh My Zsh의 Archcraft 기본 테마(`archcraft.zsh-theme`)를 고친 것이다.
 
 시각은 프롬프트가 그려질 때의 값이고 이후 갱신되지 않는다.
 
+### bash판 (zsh 없는 서버, 예: `ssh home` = Ubuntu)
+
+`archcraft-prompt.bash`: 같은 모양을 bash로. 시각 뒤에 **호스트 이름**(자홍)이 더 붙어 원격임을 안다
+(`20:46 server   hermes-agent/acp_adapter   main ✓ ❯`). 서버 `~/.bashrc`의 `# --- prompt:` ~ `# --- end prompt ---`
+블록을 이 파일 내용으로 바꾼다(12-02 `ssh home`에 적용, 백업 `~/.bashrc.bak-prompt`). 아이콘은 접속하는 쪽 터미널의 Nerd Font로 보인다.
+
 ## 필요한 것
 
 - **zsh**가 로그인 셸일 것. 아니면 `chsh -s "$(command -v zsh)"`.
