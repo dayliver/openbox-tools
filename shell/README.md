@@ -1,10 +1,13 @@
 # zsh 프롬프트
 
 ```
-10:05   openbox-tools   git:(main) ✗
+10:05   ~/projects ❯
+10:05   openbox-tools   main ✗ ❯
+10:05   openbox-tools/shell   main ✓ ❯
 ```
 
-Oh My Zsh의 Archcraft 기본 테마(`archcraft.zsh-theme`)에서 맨 앞의 화살표 기호를 현재 시각으로 바꾼 것이다. 나머지는 Archcraft 기본값 그대로다.
+Oh My Zsh의 Archcraft 기본 테마(`archcraft.zsh-theme`)를 고친 것이다. 맨 앞 화살표 기호 → 현재 시각(처음), 그리고 12-02에
+경로·git 표시·끝 표시를 바꿨다(폴더 이름만 보이면 어느 저장소의 하위 폴더인지 모르고, 이름 바로 뒤에 명령이 붙어 보여서).
 
 | 부분 | 내용 | 색 |
 |---|---|---|
@@ -12,9 +15,10 @@ Oh My Zsh의 Archcraft 기본 테마(`archcraft.zsh-theme`)에서 맨 앞의 화
 | `:` | 구분자 | 회색 (8번) |
 | `05` | 분 (`%D{%M}`) | 노랑 |
 | 폴더 아이콘 | Nerd Font U+F07B | 밝은 초록 (10번) |
-| `openbox-tools` | 현재 폴더 이름 (`%c`) | 청록 |
-| `git:(main)` | Git 저장소 안에서만 표시. GitHub 아이콘 U+F09B | 파랑, 브랜치는 자홍 |
+| 경로 | git 저장소 안: `저장소이름/하위경로`. 밖: `~` 기준 경로, 뒤 3단계까지 (`%3~`). 함수 `_ac_dir` | 청록 |
+| `main` | Git 저장소 안에서만. GitHub 아이콘 U+F09B + 브랜치 (순정 `git:(main)`에서 `git:(`·`)` 뺌) | 파랑, 브랜치는 자홍 |
 | ✗ / ✓ | 커밋 안 된 변경 있음(U+F00D) / 없음(U+F00C) | 빨강 / 초록 |
+| `❯` | 끝 표시 — 늘 있어서 프롬프트와 명령이 갈림 | 파랑 |
 
 시각은 프롬프트가 그려질 때의 값이고 이후 갱신되지 않는다.
 
