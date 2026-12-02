@@ -4,8 +4,10 @@
 #   경로: git 저장소 안이면 저장소이름/하위경로, 밖이면 ~ 기준 경로(뒤 3단계까지)   (로컬에 Nerd Font 필요)
 __ob_dir() {
     local top p pre='' IFS=/ n
-    if top=$(git rev-parse --show-toplevel 2>/dev/null); then
-        p="${top##*/}${PWD#"$top"}"
+    # 저장소 안 상대 경로로 계산 (--show-toplevel 은 링크를 푼 실제 경로라 $PWD 와 안 맞을 수 있음, 12-02)
+    if p=$(git rev-parse --show-prefix 2>/dev/null); then
+        p=${p%/}; top=${PWD%/"$p"}
+        p="${top##*/}${p:+/$p}"
     else
         p=${PWD/#"$HOME"/\~}
         case $p in /*) pre=/; p=${p#/} ;; esac

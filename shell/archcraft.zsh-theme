@@ -4,9 +4,11 @@
 #   git: 아이콘 + 브랜치 + 깨끗함/바뀜 표시,  끝 표시 ❯
 
 _ac_dir() {
-    local top d
-    if top=$(git rev-parse --show-toplevel 2>/dev/null); then
-        d="${top:t}${PWD#$top}"
+    local pre top d
+    # 저장소 안 상대 경로로 계산 (--show-toplevel 은 링크를 푼 실제 경로라 $PWD 와 안 맞을 수 있음, 12-02)
+    if pre=$(git rev-parse --show-prefix 2>/dev/null); then
+        pre=${pre%/}; top=${PWD%/$pre}
+        d="${top:t}${pre:+/$pre}"
     else
         d="${(%):-%3~}"
     fi
