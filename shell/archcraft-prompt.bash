@@ -1,6 +1,6 @@
 # --- prompt: same look as the zsh "archcraft" theme in openbox-tools/shell ---
 # bash판 (zsh 없는 서버용, 예: ssh home = Ubuntu). openbox-tools/shell/archcraft-prompt.bash, README 참고
-# HH:MM  host  <폴더> 경로  <git> 브랜치 ✓|✗ ❯
+# HH:MM  <구름> 경로   (로컬의 폴더 아이콘 대신 구름 = 서버, 호스트 이름은 창 제목에만)  <git> 브랜치 ✓|✗ ❯
 #   경로: git 저장소 안이면 저장소이름/하위경로, 밖이면 ~ 기준 경로(뒤 3단계까지)   (로컬에 Nerd Font 필요)
 __ob_dir() {
     local top p pre='' IFS=/ n
@@ -26,7 +26,7 @@ __ob_prompt() {
         fi
         git='\[\e[34m\]'$'\xef\x82\x9b'' \[\e[35m\]'"$branch $mark$r "
     fi
-    PS1='\[\e]0;\u@\h: \w\a\]\[\e[31m\]\D{%H}\[\e[90m\]:\[\e[33m\]\D{%M}'"$r"' \[\e[35m\]\h'"$r"' \[\e[92m\]'$'\xef\x81\xbb'"$r"'  \[\e[36m\]'"$(__ob_dir)$r $git"'\[\e[34m\]❯'"$r "
+    PS1='\[\e]0;\u@\h: \w\a\]\[\e[31m\]\D{%H}\[\e[90m\]:\[\e[33m\]\D{%M}'"$r"' \[\e[35m\]'$'\xef\x83\x82'"$r"'  \[\e[36m\]'"$(__ob_dir)$r $git"'\[\e[34m\]❯'"$r "
 }
 case "$PROMPT_COMMAND" in *__ob_prompt*) ;; *) PROMPT_COMMAND="__ob_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}" ;; esac
 # --- end prompt ---
